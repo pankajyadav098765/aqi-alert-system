@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Pollution Alert System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 420px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            background: #00c6ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0072ff;
+        }
+
+        .card {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .good { background: #2ecc71; }
+        .fair { background: #f1c40f; }
+        .moderate { background: #e67e22; }
+        .poor { background: #e74c3c; }
+        .verypoor { background: #8e44ad; }
+
+        .pollutants {
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .error {
+            margin-top: 15px;
+            color: #ffcccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌍 Pollution Alert System</h1>
+
+    <form method="POST">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <br>
+        <button type="submit">Check AQI</button>
+    </form>
+
+    {% if data %}
+    <div class="card
+        {% if data.aqi_index == 1 %}good
+        {% elif data.aqi_index == 2 %}fair
+        {% elif data.aqi_index == 3 %}moderate
+        {% elif data.aqi_index == 4 %}poor
+        {% else %}verypoor
+        {% endif %}">
+
+        <h2>{{ data.city }}</h2>
+        <p><strong>AQI Index:</strong> {{ data.aqi_index }}</p>
+        <p><strong>Estimated AQI:</strong> {{ data.aqi_value }}</p>
+        <p><strong>Status:</strong> {{ data.category }}</p>
+        <p><strong>Advice:</strong> {{ data.advice }}</p>
+
+        <div class="pollutants">
+            <p>PM2.5: {{ data.pm2_5 }}</p>
+            <p>PM10: {{ data.pm10 }}</p>
+            <p>CO: {{ data.co }}</p>
+            <p>NO2: {{ data.no2 }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
